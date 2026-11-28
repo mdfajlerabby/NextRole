@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="NextRole: build a free ATS-friendly resume on your phone in minutes. No laptop needed.">
+<meta name="theme-color" content="#0e7c66">
+<title>NextRole – ATS-Friendly Resume Builder for Your Phone</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/templates.css">
+</head>
+<body data-step="1">
+<noscript><p style="padding:16px">NextRole needs JavaScript to build your resume. Please enable it.</p></noscript>
+<header class="top">
+  <div class="logo">Next<b>Role</b></div>
+  <ol class="steps" id="steps"><li data-s="1">Template</li><li data-s="2">Details</li><li data-s="3">Download</li></ol>
+</header>
+<main>
+  <section id="s1" class="panel">
+    <h1 class="hero">Your first resume, built on your phone.</h1>
+    <p class="lead">Pick a template, fill in your details, and download a clean PDF that job-application systems (ATS) can read. Single column, real text, standard headings.</p>
+    <div id="tplGrid" class="tpl-grid"></div>
+  </section>
+
+  <section id="s2" class="panel">
+    <form id="cvForm" autocomplete="on">
+      <div class="formhead"><h2>Your details</h2><span><button type="button" class="link" id="loadSample">Fill sample</button><button type="button" class="link" data-go="1">Change template</button></span></div>
+      <p class="hint">Leave a field empty and its section is hidden from your resume.</p>
+
+      <details open><summary>Personal information</summary>
+        <div class="photo-row">
+          <img id="photoThumb" alt="" hidden>
+          <div><label class="btn ghost small" for="photo">Add photo (optional)</label>
+          <input type="file" id="photo" accept="image/*" hidden>
+          <button type="button" id="photoRm" class="link" hidden>Remove photo</button>
+          <p class="hint">Many ATS ignore photos. Skip it for US/UK/Canada jobs.</p>
+          <label>Photo position<select name="photoSide"><option value="left">Left side</option><option value="right">Right side</option></select></label></div>
+        </div>
+        <div class="grid">
+          <label class="full">Full name *<input name="fullName" required autocomplete="name"></label>
+          <label class="full">Job title<input name="jobTitle" placeholder="e.g. Sales Executive"></label>
+          <label class="full">Headline (optional)<input name="headline" placeholder="CRM | Customer Support | Operations"></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+          <label>City, country<input name="location"></label>
+          <label>LinkedIn<input name="linkedin" placeholder="linkedin.com/in/yourname"></label>
+          <label>GitHub<input name="github" placeholder="github.com/yourname"></label>
+          <label class="full">Website / portfolio<input name="website"></label>
+        </div>
+      </details>
+
+      <details open><summary>Professional summary</summary>
+        <label>Two or three lines about you<textarea name="summary" rows="4" placeholder="Hardworking graduate with 2 years of customer service experience..."></textarea></label>
+        <button type="button" class="ai-btn" data-ai="summary" data-target="summary">✨ Write with AI</button>
+      </details>
+
+      <details open><summary>Work experience</summary>
+        <div data-box="experience"></div>
+        <button type="button" class="add" data-add="experience">+ Add job</button>
+      </details>
+
+      <details><summary>Education</summary>
+        <div data-box="education"></div>
+        <button type="button" class="add" data-add="education">+ Add education</button>
+      </details>
+
+      <details><summary>Skills</summary>
+        <label>One group per line, like “Tools: Excel, Sheets”. Or just use commas.<textarea name="skills" rows="5" placeholder="Tools: Excel, Google Sheets&#10;Soft skills: Communication, Teamwork"></textarea></label>
+      </details>
+
+      <details><summary>Projects</summary>
+        <div data-box="projects"></div>
+        <button type="button" class="add" data-add="projects">+ Add project</button>
+      </details>
+
+      <details><summary>Certifications and training</summary>
+        <div data-box="certs"></div>
+        <button type="button" class="add" data-add="certs">+ Add certificate or training</button>
+      </details>
+
+      <details><summary>Achievements and languages</summary>
+        <label>Achievements (one per line)<textarea name="achievements" rows="3"></textarea></label>
+        <button type="button" class="ai-btn" data-ai="achievements" data-target="achievements">✨ Write with AI</button>
+        <label>Languages (commas)<input name="languages" placeholder="English (fluent), Bangla (native)"></label>
+      </details>
+
+      <details><summary>Extra section (optional)</summary>
+        <label>Section title<input name="extraTitle" placeholder="e.g. Volunteer Work, Awards, Interests"></label>
+        <label>Content (one per line)<textarea name="extra" rows="3"></textarea></label>
+      </details>
+
+      <details><summary>References</summary>
+        <div data-box="references"></div>
+        <button type="button" class="add" data-add="references">+ Add reference</button>
+      </details>
+
+      <div class="bar"><button type="button" id="clear" class="link">Clear all</button><button type="submit" class="btn">Generate my CV</button></div>
+    </form>
+  </section>
+
+  <aside id="previewPane" aria-label="Resume preview">
+    <div class="pv-wrap" id="pvWrap"><article id="resume" class="resume t-classic"></article></div>
+  </aside>
+
+  <div id="resultBar" class="bar result">
+    <button type="button" id="back" class="btn ghost">Edit details</button>
+    <select id="tplSwitch" aria-label="Template"></select>
+    <button type="button" id="print" class="btn">Download PDF</button>
+    <p class="hint">In the print window choose “Save as PDF”. On iPhone: tap Share, then Print, then pinch the preview.</p>
+  </div>
+</main>
+<dialog id="aiDlg" aria-label="Write with AI"><div id="aiBody"></div></dialog>
+<script src="js/sample.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
